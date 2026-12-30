@@ -1,0 +1,382 @@
+
+ $background-color: #f1f1f4;
+$primary-color: #781919;
+$text-color: #303030;
+$secondary-color: #777;
+$border-color: #eee;
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background-color: $background-color;
+  font-family: Arial, sans-serif;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 28px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 27px;
+  padding: 17px 25px;
+
+  background-color: #e6e4e7;
+  border-left: 5px solid $primary-color;
+  border-radius: 9px;
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: $text-color;
+  }
+
+  p {
+    font-size: 12px;
+    color: $secondary-color;
+  }
+
+  select {
+    padding: 10px 15px;
+
+    border: 1px solid #ddd;
+    border-radius: 20px;
+
+    background-color: white;
+    color: #555;
+
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+  }
+}
+
+.ranking-section {
+  .section-title {
+    margin-bottom: 65px;
+    font-size: 14px;
+    color: $primary-color;
+  }
+}
+
+.ranking-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+
+  max-width: 800px;
+  margin: 0 auto 90px;
+  padding: 0 10px;
+}
+
+.ranking-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 235px;
+  height: 155px;
+
+  border-radius: 8px;
+
+  h3 {
+    margin-bottom: 9px;
+    font-size: 14px;
+    color: #222;
+  }
+
+  p {
+    font-size: 12px;
+    color: #666;
+  }
+
+  .rank-number {
+    position: absolute;
+    top: -14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    font-size: 10px;
+    font-weight: bold;
+    color: white;
+  }
+
+  &.first {
+    order: 2;
+    height: 180px;
+    background-color: #fff6c8;
+
+    .rank-number {
+      background-color: #f5d500;
+    }
+  }
+
+  &.second {
+    order: 1;
+    background-color: #d1d5d7;
+
+    .rank-number {
+      background-color: #999;
+    }
+  }
+
+  &.third {
+    order: 3;
+    background-color: #e2aa68;
+
+    .rank-number {
+      background-color: #ad8c6b;
+    }
+  }
+}
+
+.students-list {
+  padding: 10px 18px;
+
+  background-color: white;
+  border-radius: 12px;
+}
+
+.student-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-height: 77px;
+  padding: 12px 10px;
+
+  border-bottom: 1px solid $border-color;
+
+  .student-number {
+    width: 20px;
+    flex-shrink: 0;
+    text-align: center;
+
+    font-size: 13px;
+    color: #555;
+  }
+
+  .student-info {
+    width: 27%;
+    min-width: 90px;
+
+    h4 {
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #222;
+    }
+
+    p {
+      font-size: 11px;
+      color: #888;
+    }
+  }
+
+  .student-space {
+    flex: 1;
+  }
+
+  button {
+    min-width: 72px;
+    padding: 8px 14px;
+
+    border: 1px solid #333;
+    border-radius: 7px;
+
+    background-color: white;
+
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+      background-color: #650000;
+      color: white;
+    }
+  }
+}
+
+.empty-message {
+  width: 100%;
+  padding: 40px 0;
+
+  text-align: center;
+  font-size: 14px;
+  color: $secondary-color;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding: 20px 10px;
+
+  .pagination-info {
+    font-size: 12px;
+    color: $secondary-color;
+  }
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  span {
+    padding: 0 8px;
+    font-size: 12px;
+    color: $secondary-color;
+  }
+
+  button {
+    padding: 8px 13px;
+
+    border: 1px solid #e3e3e3;
+    border-radius: 7px;
+
+    background-color: white;
+    color: #444;
+
+    font-size: 12px;
+    cursor: pointer;
+
+    &:disabled {
+      background-color: #f5f5f5;
+      color: #aaa;
+      cursor: not-allowed;
+    }
+  }
+}
+
+
+@media (max-width: 900px) {
+
+  .main-content {
+    padding: 18px;
+  }
+
+  .ranking-container {
+    gap: 15px;
+  }
+
+  .ranking-card {
+    width: 30%;
+  }
+
+  .student-row {
+
+    .student-info {
+      width: 20%;
+    }
+
+  }}
+
+
+
+@media (max-width: 600px) {
+
+  .main-content {
+    padding: 12px;
+  }
+
+  .header {
+    gap: 10px;
+    padding: 12px;
+
+    h3 {
+      font-size: 12px;
+    }
+
+    select {
+      max-width: 115px;
+      padding: 8px;
+      font-size: 11px;
+    }
+  }
+
+  .ranking-section {
+
+    .section-title {
+      margin-bottom: 65px;
+    }
+
+  }
+
+  .ranking-container {
+    gap: 8px;
+    margin-bottom: 65px;
+  }
+
+  .ranking-card {
+    width: 33.333%;
+    height: 125px;
+
+    h3 {
+      font-size: 11px;
+    }
+
+    p {
+      font-size: 10px;
+    }
+
+    &.first {
+      height: 150px;
+    }
+  }
+
+  .students-list {
+    padding: 10px 12px;
+  }
+
+  .student-row {
+    gap: 7px;
+    padding: 12px 3px;
+
+    .student-number {
+      width: 17px;
+      font-size: 11px;
+    }
+
+    .student-info {
+      width: 25%;
+      min-width: 65px;
+
+      h4 {
+        font-size: 11px;
+      }
+    }
+
+    button {
+      min-width: 55px;
+      padding: 7px 5px;
+    }
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+
+  .pagination-buttons {
+    gap: 3px;
+  }
+
+}
