@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { AuthService } from '../../core/service/auth-service';
+import { AuthService } from '../../core/service/auth/auth-service';
 import { Router } from '@angular/router';
 // import { NotificationService } from '../../core/service/notification.service';
 
@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './login.html',
-  styleUrls: ['./login.css'],
+  styleUrls: ['./login.scss'],
 })
 export class Login {
   private authService = inject(AuthService);
@@ -50,7 +50,7 @@ export class Login {
             // );
             localStorage.setItem('token', value.token);
             localStorage.setItem('role', value.role);
-            this.router.navigate(['/']);
+            this.router.navigate(['/exam']);
           },
           error: (err) => {
             this.isLoading = false;
@@ -74,7 +74,7 @@ export class Login {
               rawError = err.error.message;
             }
 
-            // this.errorMessage = this.translationService.translate(rawError);
+            this.errorMessage = rawError;
           },
         });
     } else {
