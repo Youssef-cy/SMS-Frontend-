@@ -1,0 +1,175 @@
+
+$primary: #650000;
+$white: #ffffff;
+
+.sidebar {
+  height: 100vh;
+  background-color: $primary;
+  color: $white;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+  overflow: hidden;
+  flex-shrink: 0;
+
+  position: sticky;
+  top: 0;
+
+  transition: all 300ms ease;
+}
+
+// Logo
+.logo-container {
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  flex-shrink: 0;
+}
+
+.logo-placeholder {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon {
+  width: 24px;
+  height: 24px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+// Sidebar Menu
+.sidebar-menu {
+  flex: 1;
+  min-height: 0;
+
+  padding: 24px 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+// Sections
+.menu-section {
+  width: 100%;
+}
+
+.section-title {
+  padding: 0 12px;
+  margin-bottom: 12px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  color: rgba(255, 255, 255, 0.5);
+}
+
+// Menu Items
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+// Links
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  color: $white;
+
+  text-decoration: none;
+
+  transition: background-color 200ms ease, color 200ms ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  &.active-link {
+    background-color: $white;
+    color: $primary;
+  }
+}
+
+// Icons
+.menu-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+// Logout
+.logout-container {
+  padding: 16px 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  flex-shrink: 0;
+}
+
+.logout-button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: $white;
+
+  font-size: 14px;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: background-color 200ms ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+}

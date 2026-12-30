@@ -1,0 +1,242 @@
+
+<div class="students-page">
+  <div class="page-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+      <div class="page-title">
+        <h1>Students</h1>
+        <div class="title-line"></div>
+      </div>
+
+      <!-- Total Students -->
+      <div class="total-card">
+        <div class="total-icon">♙</div>
+
+        <div>
+          <p class="total-label">TOTAL STUDENTS</p>
+          <p class="total-number">{{ students().length }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Main Card -->
+    <div class="main-card">
+
+      <!-- Card Header -->
+      <div class="card-header">
+
+        <div class="card-info">
+          <h2>All Students</h2>
+          <p>Browse and manage student records.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+
+          <!-- Search -->
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+
+            <input
+              type="text"
+              placeholder="Search by name or ID..."
+              [value]="searchText()"
+              (input)="updateSearch($any($event.target).value)"
+            />
+          </div>
+
+          <!-- Grade Filter -->
+          <select
+            [value]="selectedGrade()"
+            (change)="updateGrade($any($event.target).value)"
+          >
+            <option value="ALL">All Grades</option>
+
+            @for (grade of grades; track grade) {
+              <option [value]="grade">
+                {{ grade }}
+              </option>
+            }
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- Students Table -->
+      <div class="table-container">
+
+        <table class="students-table">
+
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Grade</th>
+              <th>Attendance</th>
+              <th>Class</th>
+              <th class="action-header">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (student of paginatedStudents; track student.studentId) {
+
+              <tr>
+
+                <!-- Student ID -->
+                <td>
+                  <span class="student-id">
+                    {{ student.studentId }}
+                  </span>
+                </td>
+
+                <!-- Student Name -->
+                <td>
+                  <div class="student-info">
+
+                    <div
+                      class="student-avatar"
+                      [style.backgroundColor]="
+                        $index % 6 === 0 ? '#d97706' :
+                        $index % 6 === 1 ? '#c58b00' :
+                        $index % 6 === 2 ? '#087e83' :
+                        $index % 6 === 3 ? '#8b1e2d' :
+                        $index % 6 === 4 ? '#0284c7' : '#9333ea'
+                      "
+                    >
+                      {{ student.firstName.charAt(0).toUpperCase() }}
+                    </div>
+
+                    <div>
+                      <p class="student-name">
+                        {{ student.firstName }}
+                      </p>
+
+                      <p class="student-role">Student</p>
+                    </div>
+
+                  </div>
+                </td>
+
+                <!-- Grade -->
+                <td>
+                  <span class="grade-badge">
+                    {{ student.gradeName }}
+                  </span>
+                </td>
+
+                <!-- Attendance -->
+                <td>
+
+                  <div class="attendance-container">
+
+                    <div class="attendance-info">
+                      <span>
+                        {{ 100 - student.absencePercentage }}%
+                      </span>
+
+                      <small>Attendance</small>
+                    </div>
+
+                    <div class="progress-track">
+                      <div
+                        class="progress-fill"
+                        [style.width.%]="100 - student.absencePercentage"
+                      ></div>
+                    </div>
+
+                  </div>
+
+                </td>
+
+                <!-- Class -->
+                <td>
+                  <span class="class-name">
+                    {{ student.className }}
+                  </span>
+                </td>
+
+                <!-- Action -->
+                <td class="action-cell">
+
+                  <button
+                    class="view-button"
+                    (click)="openProfile(student.studentId)"
+                  >
+                    View Profile
+                  </button>
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="6" class="empty-state">
+
+                  <div class="empty-icon">♙</div>
+
+                  <h3>No Students Found</h3>
+
+                  <p>
+                    Try changing your search or grade filter.
+                  </p>
+
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-footer">
+
+        <div class="pagination-buttons">
+
+          <button
+            class="page-button"
+            (click)="previousPage()"
+            [disabled]="currentPage() === 1"
+          >
+            Previous
+          </button>
+
+          @for (page of pages; track page) {
+
+            <button
+              class="page-button page-number"
+              [class.active]="currentPage() === page"
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+
+          }
+
+          <button
+            class="page-button"
+            (click)="nextPage()"
+            [disabled]="currentPage() === totalPages || totalPages === 0"
+          >
+            Next
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

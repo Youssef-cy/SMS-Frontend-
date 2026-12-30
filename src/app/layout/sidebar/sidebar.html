@@ -1,0 +1,122 @@
+<aside
+  class="sidebar"
+  [style.width.px]="collapsed ? 0 : 220"
+  [style.padding-left.px]="collapsed ? 0 : 12"
+  [style.padding-right.px]="collapsed ? 0 : 12">
+
+  <!-- Logo -->
+  <div class="logo-container">
+    <div class="logo-placeholder">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <rect x="3" y="3" width="18" height="18" rx="3" stroke-width="1.5"/>
+        <circle cx="12" cy="10" r="3" stroke-width="1.5"/>
+        <path d="M7 19c.8-3 2.5-4.5 5-4.5s4.2 1.5 5 4.5" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <nav class="sidebar-menu">
+
+    <!-- Overview -->
+    <div class="menu-section">
+      <p class="section-title">Overview</p>
+
+      <a routerLink="/dashboard"
+         routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="menu-link">
+
+        <svg lucideLayoutDashboard class="menu-icon"></svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+
+    <!-- People Management -->
+    <div class="menu-section">
+      <p class="section-title">People Management</p>
+
+      <div class="menu-items">
+
+        <a routerLink="/employee" routerLinkActive="active-link" class="menu-link">
+          <svg lucideUsers class="menu-icon"></svg>
+          <span>Employees</span>
+        </a>
+
+        <a routerLink="/student" routerLinkActive="active-link" class="menu-link">
+          <svg lucideGraduationCap class="menu-icon"></svg>
+          <span>Students</span>
+        </a>
+
+        <a routerLink="/top" routerLinkActive="active-link" class="menu-link">
+          <svg lucideStar class="menu-icon"></svg>
+          <span>Top Students</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Academics -->
+    <div class="menu-section">
+      <p class="section-title">Academics</p>
+
+      <div class="menu-items">
+
+        <a routerLink="/classes" routerLinkActive="active-link" class="menu-link">
+          <svg lucideSchool class="menu-icon"></svg>
+          <span>Classes</span>
+        </a>
+
+        <a routerLink="/materials" routerLinkActive="active-link" class="menu-link">
+          <svg lucideBookOpen class="menu-icon"></svg>
+          <span>Materials</span>
+        </a>
+
+        <a routerLink="/exam" routerLinkActive="active-link" class="menu-link">
+          <svg lucideClipboardList class="menu-icon"></svg>
+          <span>Exam Schedule</span>
+        </a>
+
+        <a routerLink="/timetable" routerLinkActive="active-link" class="menu-link">
+          <svg lucideCalendarDays class="menu-icon"></svg>
+          <span>Timetable</span>
+        </a>
+
+        <a routerLink="/attendance" routerLinkActive="active-link" class="menu-link">
+          <svg lucideClipboardCheck class="menu-icon"></svg>
+          <span>Attendance</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- System -->
+    <div class="menu-section">
+      <p class="section-title">System</p>
+
+      <div class="menu-items">
+
+        <a routerLink="/report" routerLinkActive="active-link" class="menu-link">
+          <svg lucideChartNoAxesColumn class="menu-icon"></svg>
+          <span>Reports</span>
+        </a>
+
+        <a routerLink="/logs" routerLinkActive="active-link" class="menu-link">
+          <svg lucideList class="menu-icon"></svg>
+          <span>Audit Logs</span>
+        </a>
+
+      </div>
+    </div>
+
+  </nav>
+
+  <!-- Logout -->
+  <div class="logout-container">
+    <button type="button" class="logout-button">
+      <svg lucideLogOut class="menu-icon"></svg>
+      <span>Logout</span>
+    </button>
+  </div>
+
+</aside>
