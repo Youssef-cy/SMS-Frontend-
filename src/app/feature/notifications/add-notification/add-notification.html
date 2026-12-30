@@ -1,0 +1,106 @@
+<div class="modal-overlay">
+  <div class="modal-card">
+    <header class="modal-header">
+      <h2>{{ 'notification.form.title' | translate }}</h2>
+      <p>{{ 'notification.form.subtitle' | translate }}</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="onPublish()">
+      <div class="modal-body">
+        @if (errorMessage(); as error) {
+          <div class="form-error-banner" role="alert">{{ error }}</div>
+        }
+
+        <div class="form-grid">
+          @let typeControl = form.controls.announcementType;
+          <div class="form-group">
+            <label for="announcementType">{{ 'notification.form.typeLabel' | translate }}</label>
+            <input
+              id="announcementType"
+              type="text"
+              formControlName="announcementType"
+              [placeholder]="'notification.form.typePlaceholder' | translate"
+            />
+            @if (typeControl.invalid && typeControl.touched) {
+              <small class="error-msg">{{ 'notification.form.typeRequired' | translate }}</small>
+            }
+          </div>
+
+          @let titleControl = form.controls.title;
+          <div class="form-group">
+            <label for="title">{{ 'notification.form.titleLabel' | translate }}</label>
+            <input
+              id="title"
+              type="text"
+              formControlName="title"
+              [placeholder]="'notification.form.titlePlaceholder' | translate"
+            />
+            @if (titleControl.invalid && titleControl.touched) {
+              <small class="error-msg">{{ 'notification.form.titleRequired' | translate }}</small>
+            }
+          </div>
+
+          @let priorityControl = form.controls.priority;
+          <div class="form-group">
+            <label for="priority">{{ 'notification.form.priorityLabel' | translate }}</label>
+            <select id="priority" formControlName="priority">
+              <option value="" disabled>{{ 'notification.form.priorityPlaceholder' | translate }}</option>
+              @for (priority of priorities; track priority) {
+                <option [value]="priority">{{ priority }}</option>
+              }
+            </select>
+            @if (priorityControl.invalid && priorityControl.touched) {
+              <small class="error-msg">{{ 'notification.form.priorityRequired' | translate }}</small>
+            }
+          </div>
+
+          @let receiverControl = form.controls.receiver;
+          <div class="form-group">
+            <label for="receiver">{{ 'notification.form.receiverLabel' | translate }}</label>
+            <select id="receiver" formControlName="receiver">
+              <option value="" disabled>{{ 'notification.form.receiverPlaceholder' | translate }}</option>
+              @for (receiver of receivers; track receiver) {
+                <option [value]="receiver">{{ receiver }}</option>
+              }
+            </select>
+            @if (receiverControl.invalid && receiverControl.touched) {
+              <small class="error-msg">{{ 'notification.form.receiverRequired' | translate }}</small>
+            }
+          </div>
+
+          <div class="form-group full-width">
+            <label for="notes">{{ 'notification.form.notesLabel' | translate }}</label>
+            <textarea
+              id="notes"
+              formControlName="notes"
+              rows="4"
+              [placeholder]="'notification.form.notesPlaceholder' | translate"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <app-cancel-btn [disabled]="isSubmitting()" (clicked)="onCancel()" />
+
+        <button type="submit" class="publish-btn" [disabled]="isSubmitting()">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12l5 5l10 -10" />
+          </svg>
+          <span>{{ 'notification.form.publishButton' | translate }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

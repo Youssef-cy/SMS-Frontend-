@@ -56,6 +56,41 @@
   --color-status-pending-text: #555555;
   --color-status-leave-bg: #fef3c7;
   --color-status-leave-text: #92400e;
+  --color-progress-fill: #39751c;
+  --color-grade-badge-bg: #f2eeee;
+  --color-primary-tint: rgba(139, 0, 0, 0.1);
+  --color-primary-border: rgba(139, 0, 0, 0.3);
+  --color-core-bg: #fee2e2;
+  --color-core-text: #8a0000;
+  --color-elective-bg: #e0f2fe;
+  --color-elective-text: #0369a1;
+  --color-priority-high: #dc2626;
+  --color-priority-high-bg: #fee2e2;
+  --color-priority-medium: #d97706;
+  --color-priority-medium-bg: #fef3c7;
+  --color-priority-low: #0d9488;
+  --color-priority-low-bg: #ccfbf1;
+
+  /* Avatar Palette */
+  --color-avatar-0: #d97706;
+  --color-avatar-1: #c58b00;
+  --color-avatar-2: #087e83;
+  --color-avatar-3: #8b1e2d;
+  --color-avatar-4: #0284c7;
+  --color-avatar-5: #9333ea;
+
+  /* Sidebar Tokens */
+  --color-sidebar-bg: #650000;
+  --color-sidebar-bg-deep: #4a0000;
+  --color-sidebar-border: rgba(255, 255, 255, 0.12);
+  --color-sidebar-hover: rgba(255, 255, 255, 0.14);
+  --color-sidebar-muted: rgba(255, 255, 255, 0.55);
+  --color-sidebar-subtle: rgba(255, 255, 255, 0.72);
+  --color-sidebar-scroll: rgba(255, 255, 255, 0.28);
+  --color-brand-gold: #f5c451;
+  --color-brand-gold-soft: rgba(245, 196, 81, 0.18);
+  --shadow-sidebar: 0 20px 25px -5px rgba(0, 0, 0, 0.18);
+  --shadow-brand-badge: 0 6px 16px rgba(0, 0, 0, 0.25);
 
   /* Typography */
   --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;

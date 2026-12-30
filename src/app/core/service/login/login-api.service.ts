@@ -10,7 +10,7 @@ import { LoginResponse } from '../../model/Response/login-response.model';
 })
 export class LoginApiService {
   private readonly http = inject(HttpClient);
-  private readonly loginUrl = `${environment.apiUrl}/auth/login`;
+  private readonly loginUrl = `${environment.apiUrl}auth/login`;
 
   authenticate(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(this.loginUrl, request);

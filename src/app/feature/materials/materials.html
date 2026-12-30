@@ -1,0 +1,226 @@
+<div class="materials-page">
+  <div class="page-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title">
+        <h1>{{ 'materials.title' | translate }}</h1>
+        <p>{{ 'materials.subtitle' | translate }}</p>
+        <div class="title-line"></div>
+      </div>
+
+      <div class="total-card">
+        <div class="total-icon" aria-hidden="true">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+            <path d="M3 6l0 13" />
+            <path d="M12 6l0 13" />
+            <path d="M21 6l0 13" />
+          </svg>
+        </div>
+
+        <div>
+          <p class="total-label">{{ 'materials.totalLabel' | translate }}</p>
+          <p class="total-number">{{ filteredMaterials().length }}</p>
+        </div>
+      </div>
+    </div>
+
+    @if (errorMessage(); as error) {
+      <div class="error-banner" role="alert">{{ error }}</div>
+    }
+
+    <!-- Main Card -->
+    <div class="main-card">
+      <!-- Toolbar: Grade Tabs + Search & Type Filter -->
+      <div class="card-toolbar">
+        <div class="grade-tabs" role="tablist">
+          @for (grade of gradeOptions; track grade.value) {
+            <button
+              type="button"
+              role="tab"
+              class="grade-tab"
+              [class.active]="selectedGrade() === grade.value"
+              [attr.aria-selected]="selectedGrade() === grade.value"
+              (click)="selectGrade(grade.value)"
+            >
+              {{ grade.labelKey | translate }}
+            </button>
+          }
+        </div>
+
+        <div class="filters">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                <path d="M21 21l-6 -6" />
+              </svg>
+            </span>
+
+            <input
+              type="text"
+              [placeholder]="'materials.searchPlaceholder' | translate"
+              [value]="searchText()"
+              (input)="onSearchInput($event)"
+            />
+          </div>
+
+          <select [value]="selectedType()" (change)="onTypeChange($event)">
+            @for (type of typeOptions; track type.value) {
+              <option [value]="type.value">{{ type.labelKey | translate }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Materials Table -->
+      <div class="table-container">
+        @if (isLoading()) {
+          <div class="state-message">{{ 'common.loading' | translate }}</div>
+        } @else {
+          <table class="materials-table">
+            <thead>
+              <tr>
+                <th>{{ 'materials.table.course' | translate }}</th>
+                <th>{{ 'materials.table.teacher' | translate }}</th>
+                <th>{{ 'materials.table.grade' | translate }}</th>
+                <th>{{ 'materials.table.type' | translate }}</th>
+                <th class="action-header">{{ 'materials.table.fileLink' | translate }}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (item of paginatedMaterials(); track item.id) {
+                <tr>
+                  <td class="course-cell">{{ item.course }}</td>
+                  <td>{{ item.teacher }}</td>
+                  <td>
+                    <span class="grade-badge">{{ item.grade }}</span>
+                  </td>
+                  <td>
+                    <span
+                      class="type-badge"
+                      [class.core]="item.type === 'Core'"
+                      [class.elective]="item.type === 'Elective'"
+                    >
+                      {{ item.type }}
+                    </span>
+                  </td>
+                  <td class="action-cell">
+                    <a
+                      class="file-link-btn"
+                      [href]="item.fileLink"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{{ 'materials.openFile' | translate }}</span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" />
+                        <path d="M11 13l9 -9" />
+                        <path d="M15 4h5v5" />
+                      </svg>
+                    </a>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="empty-state">
+                    <div class="empty-icon" aria-hidden="true">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="36"
+                        height="36"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+                        <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+                        <path d="M3 6l0 13" />
+                        <path d="M12 6l0 13" />
+                        <path d="M21 6l0 13" />
+                      </svg>
+                    </div>
+                    <h3>{{ 'materials.emptyTitle' | translate }}</h3>
+                    <p>{{ 'materials.emptySubtitle' | translate }}</p>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+        <div class="pagination-footer">
+          <div class="pagination-buttons">
+            <button
+              type="button"
+              class="page-button"
+              (click)="previousPage()"
+              [disabled]="currentPage() === 1"
+            >
+              {{ 'common.previous' | translate }}
+            </button>
+
+            @for (page of pages(); track page) {
+              <button
+                type="button"
+                class="page-button page-number"
+                [class.active]="currentPage() === page"
+                (click)="goToPage(page)"
+              >
+                {{ page }}
+              </button>
+            }
+
+            <button
+              type="button"
+              class="page-button"
+              (click)="nextPage()"
+              [disabled]="currentPage() === totalPages() || totalPages() === 0"
+            >
+              {{ 'common.next' | translate }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

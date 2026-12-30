@@ -1,0 +1,232 @@
+<div class="notifications-page">
+  <div class="page-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <button
+          type="button"
+          class="back-btn"
+          (click)="goBack()"
+          [attr.aria-label]="'common.previous' | translate"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12l14 0" />
+            <path d="M5 12l6 6" />
+            <path d="M5 12l6 -6" />
+          </svg>
+        </button>
+
+        <div class="page-title">
+          <h1>{{ 'notification.title' | translate }}</h1>
+          <p>{{ 'notification.subtitle' | translate }}</p>
+          <div class="title-line"></div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="total-pill">
+          <span class="total-label">{{ 'notification.totalLabel' | translate }}</span>
+          <strong class="total-count">{{ filteredNotifications().length }}</strong>
+        </div>
+
+        <button type="button" class="add-btn" (click)="openDialog()">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 5l0 14" />
+            <path d="M5 12l14 0" />
+          </svg>
+          <span>{{ 'notification.addButton' | translate }}</span>
+        </button>
+      </div>
+    </div>
+
+    @if (errorMessage(); as error) {
+      <div class="error-banner" role="alert">{{ error }}</div>
+    }
+
+    <!-- Main Card -->
+    <div class="main-card">
+      <!-- Toolbar -->
+      <div class="card-toolbar">
+        <div class="priority-tabs" role="tablist">
+          @for (filter of priorityFilters; track filter.value) {
+            <button
+              type="button"
+              role="tab"
+              class="priority-tab"
+              [class.active]="selectedPriority() === filter.value"
+              [attr.aria-selected]="selectedPriority() === filter.value"
+              (click)="selectPriority(filter.value)"
+            >
+              {{ filter.labelKey | translate }}
+            </button>
+          }
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M21 21l-6 -6" />
+            </svg>
+          </span>
+
+          <input
+            type="text"
+            [placeholder]="'notification.searchPlaceholder' | translate"
+            [value]="searchText()"
+            (input)="onSearchInput($event)"
+          />
+        </div>
+      </div>
+
+      <!-- Notification List -->
+      @if (isLoading()) {
+        <div class="state-message">{{ 'common.loading' | translate }}</div>
+      } @else {
+        <div class="notification-list">
+          @for (item of paginatedNotifications(); track item.id) {
+            <article
+              class="notification-item"
+              [class.priority-high]="item.priority === 'High'"
+              [class.priority-medium]="item.priority === 'Medium'"
+              [class.priority-low]="item.priority === 'Low'"
+            >
+              <div class="item-avatar">
+                {{ item.title | slice: 0 : 1 | uppercase }}
+              </div>
+
+              <div class="item-body">
+                <div class="item-top">
+                  <h3 class="item-title">{{ item.title }}</h3>
+                  <div class="item-badges">
+                    <span class="type-badge">{{ item.type }}</span>
+                    <span
+                      class="priority-badge"
+                      [class.high]="item.priority === 'High'"
+                      [class.medium]="item.priority === 'Medium'"
+                      [class.low]="item.priority === 'Low'"
+                    >
+                      {{ item.priority }} {{ 'notification.prioritySuffix' | translate }}
+                    </span>
+                  </div>
+                </div>
+
+                <p class="item-message">{{ item.message }}</p>
+
+                <div class="item-meta">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+                    <path d="M16 3v4" />
+                    <path d="M8 3v4" />
+                    <path d="M4 11h16" />
+                  </svg>
+                  <span>{{ item.sentDate }}</span>
+                </div>
+              </div>
+            </article>
+          } @empty {
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="38"
+                  height="38"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                  <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                </svg>
+              </div>
+              <h3>{{ 'notification.emptyTitle' | translate }}</h3>
+              <p>{{ 'notification.emptySubtitle' | translate }}</p>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+        <div class="pagination-footer">
+          <div class="pagination-buttons">
+            <button
+              type="button"
+              class="page-button"
+              (click)="previousPage()"
+              [disabled]="currentPage() === 1"
+            >
+              {{ 'common.previous' | translate }}
+            </button>
+
+            @for (page of pages(); track page) {
+              <button
+                type="button"
+                class="page-button page-number"
+                [class.active]="currentPage() === page"
+                (click)="goToPage(page)"
+              >
+                {{ page }}
+              </button>
+            }
+
+            <button
+              type="button"
+              class="page-button"
+              (click)="nextPage()"
+              [disabled]="currentPage() === totalPages() || totalPages() === 0"
+            >
+              {{ 'common.next' | translate }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

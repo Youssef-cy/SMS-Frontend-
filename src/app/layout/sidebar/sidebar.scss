@@ -1,0 +1,206 @@
+.sidebar {
+  width: 244px;
+  height: 100vh;
+  padding: 0 14px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, var(--color-sidebar-bg) 0%, var(--color-sidebar-bg-deep) 100%);
+  color: var(--color-text-light);
+  font-family: var(--font-family-base);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sidebar);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  transition: width 260ms ease, padding 260ms ease;
+
+  &.collapsed {
+    width: 0;
+    padding: 0;
+  }
+}
+
+/* Brand Header & Crest Logo */
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 6px;
+  border-bottom: 1px solid var(--color-sidebar-border);
+  text-decoration: none;
+  color: var(--color-text-light);
+  flex-shrink: 0;
+}
+
+.brand-crest {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-brand-gold-soft), var(--color-sidebar-hover));
+  border: 1px solid var(--color-brand-gold);
+  box-shadow: var(--shadow-brand-badge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brand-gold);
+  transition: transform 200ms ease;
+
+  .brand-header:hover & {
+    transform: translateY(-1px);
+  }
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: var(--color-sidebar-subtle);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* Sidebar Menu */
+.sidebar-menu {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-sidebar-scroll);
+    border-radius: var(--radius-pill);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+.menu-section {
+  width: 100%;
+}
+
+.section-title {
+  padding: 0 12px;
+  margin: 0 0 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-sidebar-muted);
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text-light);
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+
+  &:hover {
+    background-color: var(--color-sidebar-hover);
+  }
+
+  &.active-link {
+    background-color: var(--color-surface);
+    color: var(--color-sidebar-bg);
+    font-weight: 700;
+  }
+}
+
+.menu-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* Footer: Language + Logout */
+.sidebar-footer {
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--color-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--color-sidebar-hover);
+}
+
+.lang-btn {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-sidebar-subtle);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+
+  &.active {
+    background: var(--color-surface);
+    color: var(--color-sidebar-bg);
+  }
+}
+
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-light);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+
+  &:hover {
+    background-color: var(--color-sidebar-hover);
+  }
+}
