@@ -1,0 +1,96 @@
+<div class="exam-page">
+
+
+    <div class="top-banner">
+        <header>
+            <h1 class="page-title">Exam Schedule</h1>
+
+            <div class="header-actions">
+                <button class="btn-icon" [routerLink]="['/notification']" aria-label="Notifications">
+                    <i class="hgi hgi-stroke hgi-rounded hgi-notification-02"></i>
+                </button>
+                <button class="create-btn" (click)="openDialog()">
+                    Create Exam
+                </button>
+            </div>
+        </header>
+    </div>
+
+  <div class="exam-content">
+
+  @for (group of groupedExams; track group[0]) {
+
+    <div class="exam-card">
+
+      <div class="card-title">
+        {{ group[0] }}
+      </div>
+
+      <table class="exam-table">
+
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Location</th>
+            <th>ExamType</th>
+            <th>Status</th>
+            <th style="text-align: center;">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (exam of group[1]; track exam.id) {
+
+            <tr>
+
+              <td>{{ exam.courseName }}</td>
+
+              <td>{{ exam.examDate }}</td>
+
+              <td>{{ exam.examTime.substring(0,5) }}</td>
+
+              <td>{{ exam.committeeName }}</td>
+              <td>{{ exam.examType }}</td>
+
+              <td>
+                <span
+                  class="badge"
+                  [class.published]="exam.status === 'Scheduled'"
+                  [class.pending]="exam.status === 'Pending'"
+                  [class.draft]="exam.status === 'Draft'">
+
+                  {{ exam.status }}
+
+                </span>
+              </td>
+
+              <td class="actions-cell">
+                <div class="action-buttons">
+                  <button class="edit-btn" (click)="openEditDialog(exam)">
+                    <i class="hgi hgi-stroke hgi-edit-02"></i>
+                    <span>Edit</span>
+                  </button>
+                  <button class="delete-btn" (click)="deleteExam(exam.id)">
+                    <i class="hgi hgi-stroke hgi-delete-02"></i>
+                    <span>Delete</span>
+                  </button>
+                </div>
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+</div>
+</div>
