@@ -15,8 +15,8 @@ export class MaterialsService {
   private readonly materialsApi = inject(MaterialsApiService);
   private readonly translationService = inject(TranslationService);
 
-  getMaterials(grade = 'ALL', page = 0, size = 100): Observable<PaginatedMaterials> {
-    return this.materialsApi.getMaterials(grade, page, size).pipe(
+  getMaterials(page = 0, size = 100): Observable<PaginatedMaterials> {
+    return this.materialsApi.getMaterials(page, size).pipe(
       map((response) => this.normalizePaginatedResponse(response, page, size)),
       catchError(() =>
         throwError(() => new Error(this.translationService.translate('materials.error.load'))),
@@ -27,20 +27,31 @@ export class MaterialsService {
   filterMaterials(
     materials: readonly MaterialResponse[],
     search: string,
+    selectedGrade: string,
     selectedType: string,
   ): MaterialResponse[] {
     const normalizedSearch = search.trim().toLowerCase();
+    const normalizedGrade = selectedGrade.trim().toLowerCase();
+    const normalizedType = selectedType.trim().toLowerCase();
 
     return materials.filter((item) => {
-      const matchesType = selectedType === 'ALL' || item.type === selectedType;
+      const gradeName = (item.gradeName ?? '').trim().toLowerCase();
+      const materialType = (item.materialType ?? '').trim().toLowerCase();
+      const courseName = (item.courseName ?? '').toLowerCase();
+      const teacherName = (item.teacherName ?? '').toLowerCase();
+      const materialLink = (item.materials ?? '').toLowerCase();
+
+      const matchesGrade = selectedGrade === 'ALL' || gradeName === normalizedGrade;
+      const matchesType = selectedType === 'ALL' || materialType === normalizedType;
       const matchesSearch =
         normalizedSearch.length === 0 ||
-        item.course.toLowerCase().includes(normalizedSearch) ||
-        item.teacher.toLowerCase().includes(normalizedSearch) ||
-        item.fileLink.toLowerCase().includes(normalizedSearch) ||
-        item.type.toLowerCase().includes(normalizedSearch);
+        courseName.includes(normalizedSearch) ||
+        teacherName.includes(normalizedSearch) ||
+        materialLink.includes(normalizedSearch) ||
+        materialType.includes(normalizedSearch) ||
+        gradeName.includes(normalizedSearch);
 
-      return matchesType && matchesSearch;
+      return matchesGrade && matchesType && matchesSearch;
     });
   }
 

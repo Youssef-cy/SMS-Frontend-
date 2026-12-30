@@ -12,18 +12,13 @@ import {
 })
 export class MaterialsApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${environment.apiUrl}Materials`;
+  private readonly baseUrl = `${environment.apiUrl.replace(/\/+$/, '')}/Materials`;
 
   getMaterials(
-    grade: string,
     page: number,
     size: number,
   ): Observable<PaginatedMaterialResponse | MaterialResponse[]> {
-    let params = new HttpParams().set('page', page).set('size', size);
-    if (grade && grade !== 'ALL') {
-      params = params.set('grade', grade);
-    }
-
+    const params = new HttpParams().set('page', page).set('size', size);
     return this.http.get<PaginatedMaterialResponse | MaterialResponse[]>(this.baseUrl, { params });
   }
 }

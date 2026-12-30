@@ -1,12 +1,13 @@
-export type MaterialType = 'Core' | 'Elective';
-
 export interface MaterialResponse {
-  id: number;
-  fileLink: string;
-  teacher: string;
-  course: string;
-  type: MaterialType;
-  grade: string;
+  gradeId: number;
+  gradeName: string;
+  termId: number;
+  term: number;
+  courseId: number;
+  courseName: string;
+  teacherName: string;
+  materials: string;
+  materialType: string;
 }
 
 export interface PaginatedMaterialResponse {

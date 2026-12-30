@@ -105,32 +105,37 @@
                 <th>{{ 'materials.table.course' | translate }}</th>
                 <th>{{ 'materials.table.teacher' | translate }}</th>
                 <th>{{ 'materials.table.grade' | translate }}</th>
+                <th>{{ 'materials.table.term' | translate }}</th>
                 <th>{{ 'materials.table.type' | translate }}</th>
                 <th class="action-header">{{ 'materials.table.fileLink' | translate }}</th>
               </tr>
             </thead>
 
             <tbody>
-              @for (item of paginatedMaterials(); track item.id) {
+              @for (
+                item of paginatedMaterials();
+                track item.gradeId + '-' + item.termId + '-' + item.courseId + '-' + item.materials
+              ) {
                 <tr>
-                  <td class="course-cell">{{ item.course }}</td>
-                  <td>{{ item.teacher }}</td>
+                  <td class="course-cell">{{ item.courseName }}</td>
+                  <td>{{ item.teacherName }}</td>
                   <td>
-                    <span class="grade-badge">{{ item.grade }}</span>
+                    <span class="grade-badge">{{ item.gradeName }}</span>
                   </td>
+                  <td>{{ item.term }}</td>
                   <td>
                     <span
                       class="type-badge"
-                      [class.core]="item.type === 'Core'"
-                      [class.elective]="item.type === 'Elective'"
+                      [class.core]="item.materialType === 'Core'"
+                      [class.elective]="item.materialType === 'Elective'"
                     >
-                      {{ item.type }}
+                      {{ item.materialType }}
                     </span>
                   </td>
                   <td class="action-cell">
                     <a
                       class="file-link-btn"
-                      [href]="item.fileLink"
+                      [href]="item.materials"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -156,7 +161,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="5" class="empty-state">
+                  <td colspan="6" class="empty-state">
                     <div class="empty-icon" aria-hidden="true">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"

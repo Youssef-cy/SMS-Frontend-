@@ -35,9 +35,9 @@ export class MaterialsComponent {
   readonly searchText = signal<string>('');
   readonly currentPage = signal<number>(1);
 
-  private readonly materialsResource = rxResource<PaginatedMaterials, string>({
-    params: () => this.selectedGrade(),
-    stream: ({ params }) => this.materialsService.getMaterials(params, 0, 100),
+  private readonly materialsResource = rxResource<PaginatedMaterials, number>({
+    params: () => 0,
+    stream: () => this.materialsService.getMaterials(0, 100),
     defaultValue: {
       items: [],
       page: 0,
@@ -64,6 +64,7 @@ export class MaterialsComponent {
     this.materialsService.filterMaterials(
       this.materials(),
       this.searchText(),
+      this.selectedGrade(),
       this.selectedType(),
     ),
   );
