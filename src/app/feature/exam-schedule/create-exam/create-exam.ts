@@ -1,111 +1,116 @@
-import { CommonModule } from '@angular/common';
-import { NgForm } from '@angular/forms';
-import { Component, Optional, Inject } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormsModule } from '@angular/forms';
-import { Exam } from '../../../core/service/exam';
-import { ExamREQ } from '../../../core/model/exam-req';
-import { CancelBtn } from '../../../shared/cancel-btn/cancel-btn';
-// import { NotificationService } from '../../../core/service/notification.service';
+import { CancelBtnComponent } from '../../../shared/components/cancel-btn/cancel-btn.component';
+import { TranslatePipe } from '../../../shared/i18n/translate.pipe';
+import {
+  EXAM_GRADE_OPTIONS,
+  EXAM_STATUS_OPTIONS,
+  EXAM_SUBJECT_OPTIONS,
+  EXAM_TYPE_OPTIONS,
+  ExamResponse,
+  ExamStatus,
+} from '../../../core/model/Response/exam-response.model';
+import { ExamService } from '../../../core/service/exam-schedule/exam.service';
 
 @Component({
   selector: 'app-create-exam',
   standalone: true,
-  imports: [CommonModule, FormsModule, CancelBtn],
+  imports: [ReactiveFormsModule, CancelBtnComponent, TranslatePipe],
   templateUrl: './create-exam.html',
   styleUrl: './create-exam.css',
 })
 export class CreateExamComponent {
-  constructor(
-    private examService: Exam,
-    // private notificationService: NotificationService,
-    @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
-    @Optional() private dialogRef: MatDialogRef<CreateExamComponent>,
-  ) {
-    if (this.data) {
-      this.isEditMode = true;
-      this.editId = this.data.id;
-      let parsedGradeId = 0;
-      const gName = (this.data.gradeName || '').trim();
-      if (gName === 'Grade 10') parsedGradeId = 1;
-      else if (gName === 'Grade 11') parsedGradeId = 2;
-      else if (gName === 'Grade 12') parsedGradeId = 3;
+  private readonly examService = inject(ExamService);
+  private readonly dialogData = inject<ExamResponse | null>(MAT_DIALOG_DATA, { optional: true });
+  private readonly dialogRef = inject<MatDialogRef<CreateExamComponent, boolean> | null>(
+    MatDialogRef,
+    { optional: true },
+  );
+  private readonly destroyRef = inject(DestroyRef);
 
-      this.exam = {
-        courseName: this.data.courseName || '',
-        duration: this.data.duration || 0,
-        gradeId: parsedGradeId,
-        committeeName: this.data.committeeName || '',
-        examDate: this.data.examDate ? this.data.examDate.substring(0, 10) : '',
-        examTime: this.data.examTime ? this.data.examTime.substring(0, 5) : '',
-        status: this.data.status || 'Scheduled',
-        examType: this.data.examType || '',
-      };
-    }
+  readonly subjectOptions = EXAM_SUBJECT_OPTIONS;
+  readonly typeOptions = EXAM_TYPE_OPTIONS;
+  readonly gradeOptions = EXAM_GRADE_OPTIONS;
+  readonly statusOptions = EXAM_STATUS_OPTIONS;
+
+  readonly isEditMode = computed(() => this.dialogData !== null);
+  readonly isSubmitting = signal(false);
+  readonly errorMessage = signal<string | null>(null);
+
+  readonly examForm = this.buildForm();
+
+  close(): void {
+    this.dialogRef?.close(false);
   }
 
-  isEditMode = false;
-  editId: number | null = null;
-
-  exam: ExamREQ = {
-    courseName: '',
-    duration: 0,
-    gradeId: 0,
-    committeeName: '',
-    examDate: '',
-    examTime: '',
-    status: 'Scheduled',
-    examType: '',
-  };
-
-  close() {
-    if (this.dialogRef) {
-      this.dialogRef.close();
-    }
-  }
-
-  createExam(form: NgForm) {
-    if (form.invalid) {
-      form.control.markAllAsTouched();
+  submit(): void {
+    if (this.examForm.invalid) {
+      this.examForm.markAllAsTouched();
       return;
     }
 
-    if (this.isEditMode && this.editId) {
-      this.examService.updateExam(this.editId, this.exam).subscribe({
-        next: () => {
-          // this.notificationService.success('Exam Updated Successfully');
-          if (this.dialogRef) {
-            this.dialogRef.close(true);
-          }
-        },
-        error: (err) => {
-          // this.notificationService.error('Unable to update exam.');
-        },
-      });
-    } else {
-      this.examService.createExam(this.exam).subscribe({
-        next: () => {
-          // this.notificationService.success('Exam Created Successfully');
+    this.isSubmitting.set(true);
+    this.errorMessage.set(null);
 
-          form.resetForm({
-            status: 'Scheduled',
-            gradeId: 0,
-            courseName: '',
-            committeeName: '',
-            examDate: '',
-            examTime: '',
-            duration: 0,
-            examType: '',
-          });
+    const formValue = this.examForm.getRawValue();
+    const request$ =
+      this.dialogData !== null
+        ? this.examService.updateExam(this.dialogData.id, formValue)
+        : this.examService.createExam(formValue);
 
-          if (this.dialogRef) {
-            this.dialogRef.close(true);
-          }
-        },
-        error: (err) => {
-          // this.notificationService.error('Unable to create exam.');
-        },
-      });
-    }
+    request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        if (this.dialogData === null) {
+          this.examForm.reset(this.examService.createInitialFormValue());
+        }
+        this.dialogRef?.close(true);
+      },
+      error: (err: Error) => {
+        this.isSubmitting.set(false);
+        this.errorMessage.set(err.message);
+      },
+    });
+  }
+
+  private buildForm() {
+    const initial = this.examService.createInitialFormValue(this.dialogData);
+
+    return new FormGroup({
+      courseName: new FormControl<string>(initial.courseName, {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
+      examType: new FormControl<string>(initial.examType, {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
+      gradeId: new FormControl<number>(initial.gradeId, {
+        nonNullable: true,
+        validators: [Validators.required, Validators.min(1)],
+      }),
+      examDate: new FormControl<string>(initial.examDate, {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
+      examTime: new FormControl<string>(initial.examTime, {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
+      duration: new FormControl<number>(initial.duration, {
+        nonNullable: true,
+        validators: [Validators.required, Validators.min(1)],
+      }),
+      committeeName: new FormControl<string>(initial.committeeName, {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
+      status: new FormControl<ExamStatus>(initial.status, {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
+    });
   }
 }

@@ -1,18 +1,19 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CreateExamComponent } from './create-exam';
 
-import { CreateExam } from './create-exam';
-
-describe('CreateExam', () => {
-  let component: CreateExam;
-  let fixture: ComponentFixture<CreateExam>;
+describe('CreateExamComponent', () => {
+  let component: CreateExamComponent;
+  let fixture: ComponentFixture<CreateExamComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CreateExam]
-    })
-    .compileComponents();
+      imports: [CreateExamComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(CreateExam);
+    fixture = TestBed.createComponent(CreateExamComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

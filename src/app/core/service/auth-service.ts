@@ -1,20 +1,7 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
 import { jwtDecode } from 'jwt-decode';
 
-interface AuthenticationReponse {
-  token: string;
-  expiresAt: number;
-  role: string;
-}
-
-interface AuthenticationRequest {
-  email: string;
-  password: string;
-}
-
-interface TokenPayload {
+export interface TokenPayload {
   sub: string;
   userId: number;
   role: string;
@@ -22,39 +9,49 @@ interface TokenPayload {
   exp: number;
 }
 
+const TOKEN_KEY = 'token';
+const ROLE_KEY = 'role';
+
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private http = inject(HttpClient);
-  private readonly url = 'http://localhost:8081/api/v1/auth/login';
-
-  authenticate(request: AuthenticationRequest): Observable<AuthenticationReponse> {
-    return this.http.post<AuthenticationReponse>(this.url, request);
+  saveSession(token: string, role: string): void {
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(ROLE_KEY, role);
   }
 
-  saveToken(token: string) {
-    localStorage.setItem('token', token);
+  saveToken(token: string): void {
+    localStorage.setItem(TOKEN_KEY, token);
   }
 
-  saveRole(role: string) {
-    localStorage.setItem('role', role);
+  saveRole(role: string): void {
+    localStorage.setItem(ROLE_KEY, role);
   }
 
-  get token() {
-    return localStorage.getItem('token');
+  clearSession(): void {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(ROLE_KEY);
   }
 
-  getEmail() {
-    const token = localStorage.getItem('token');
+  get token(): string | null {
+    return localStorage.getItem(TOKEN_KEY);
+  }
 
-    if (!token) return null;
+  get role(): string | null {
+    return localStorage.getItem(ROLE_KEY);
+  }
+
+  getEmail(): string | null {
+    const token = this.token;
+    if (!token) {
+      return null;
+    }
 
     try {
       const decoded = jwtDecode<TokenPayload>(token);
       return decoded.sub;
-    } catch (error) {
-      console.error('Invalid token:', error);
+    } catch {
       return null;
     }
   }

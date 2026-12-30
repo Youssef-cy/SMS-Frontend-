@@ -1,157 +1,153 @@
 <div class="modal-overlay">
   <div class="create-exam">
     <header>
-      <h2>{{ isEditMode ? 'Edit Exam' : 'Create New Exam' }}</h2>
-      <p>Fill in the details below to {{ isEditMode ? 'update the' : 'create a new' }} Exam</p>
+      <h2>{{ (isEditMode() ? 'exam.form.editTitle' : 'exam.form.createTitle') | translate }}</h2>
+      <p>{{ (isEditMode() ? 'exam.form.editSubtitle' : 'exam.form.createSubtitle') | translate }}</p>
     </header>
-<form #f="ngForm" (ngSubmit)="createExam(f)">
 
-    <div class="modal-body">
-      <div class="form-grid">
-        <!-- Subject -->
-        <div class="form-group">
-          <label>Subject</label>
+    <form [formGroup]="examForm" (ngSubmit)="submit()">
+      <div class="modal-body">
+        @if (errorMessage(); as error) {
+          <div class="form-error-banner" role="alert">{{ error }}</div>
+        }
 
-          <select [(ngModel)]="exam.courseName" name="courseName" required #courseName="ngModel">
-            <option value="" disabled>Select Subject</option>
-            <option value="Mathematics">Mathematics</option>
-            <option value="Physics">Physics</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Biology">Biology</option>
-            <option value="Arabic">Arabic</option>
-            <option value="English">English</option>
-          </select>
+        <div class="form-grid">
+          <!-- Subject -->
+          @let courseControl = examForm.controls.courseName;
+          <div class="form-group">
+            <label for="courseName">{{ 'exam.form.subjectLabel' | translate }}</label>
 
-          <small class="error-msg" *ngIf="courseName.invalid && courseName.touched">
-            Subject is required.
-          </small>
-        </div>
-        <!-- Exam Type -->
-        <div class="form-group">
-          <label>Type</label>
+            <select id="courseName" formControlName="courseName">
+              <option value="" disabled>{{ 'exam.form.subjectPlaceholder' | translate }}</option>
+              @for (subject of subjectOptions; track subject.value) {
+                <option [value]="subject.value">{{ subject.labelKey | translate }}</option>
+              }
+            </select>
 
-          <select [(ngModel)]="exam.examType" name="examType" required #examType="ngModel">
-            <option value="" disabled>Select Exam Type</option>
-            <option value="FINAL">Final</option>
-            <option value="MIDTERM">Midterm</option>
-            <option value="MONTHLY">Monthly</option>
-          </select>
+            @if (courseControl.invalid && courseControl.touched) {
+              <small class="error-msg">{{ 'exam.form.subjectRequired' | translate }}</small>
+            }
+          </div>
 
-          <small class="error-msg" *ngIf="examType.invalid && examType.touched">
-            Exam Type is required.
-          </small>
-        </div>
-        <!-- Grade -->
-        <div class="form-group">
-          <label>Grade</label>
+          <!-- Exam Type -->
+          @let examTypeControl = examForm.controls.examType;
+          <div class="form-group">
+            <label for="examType">{{ 'exam.form.typeLabel' | translate }}</label>
 
-          <select [(ngModel)]="exam.gradeId" name="gradeId" required #gradeId="ngModel">
-            <option [ngValue]="0" disabled>Select Grade</option>
-            <option [ngValue]="1">Grade 10</option>
-            <option [ngValue]="2">Grade 11</option>
-            <option [ngValue]="3">Grade 12</option>
-          </select>
+            <select id="examType" formControlName="examType">
+              <option value="" disabled>{{ 'exam.form.typePlaceholder' | translate }}</option>
+              @for (type of typeOptions; track type.value) {
+                <option [value]="type.value">{{ type.labelKey | translate }}</option>
+              }
+            </select>
 
-          <small class="error-msg" *ngIf="gradeId.invalid && gradeId.touched">
-            Grade is required.
-          </small>
-        </div>
+            @if (examTypeControl.invalid && examTypeControl.touched) {
+              <small class="error-msg">{{ 'exam.form.typeRequired' | translate }}</small>
+            }
+          </div>
 
-        <!-- Date -->
-        <div class="form-group">
-          <label>Date</label>
+          <!-- Grade -->
+          @let gradeControl = examForm.controls.gradeId;
+          <div class="form-group">
+            <label for="gradeId">{{ 'exam.form.gradeLabel' | translate }}</label>
 
-          <input
-            type="date"
-            [(ngModel)]="exam.examDate"
-            name="examDate"
-            required
-            #examDate="ngModel"
-          />
+            <select id="gradeId" formControlName="gradeId">
+              <option [ngValue]="0" disabled>{{ 'exam.form.gradePlaceholder' | translate }}</option>
+              @for (grade of gradeOptions; track grade.value) {
+                <option [ngValue]="grade.value">{{ grade.labelKey | translate }}</option>
+              }
+            </select>
 
-          <small class="error-msg" *ngIf="examDate.invalid && examDate.touched">
-            Exam Date is required.
-          </small>
-        </div>
+            @if (gradeControl.invalid && gradeControl.touched) {
+              <small class="error-msg">{{ 'exam.form.gradeRequired' | translate }}</small>
+            }
+          </div>
 
-        <!-- Time -->
-        <div class="form-group">
-          <label>Time</label>
+          <!-- Date -->
+          @let dateControl = examForm.controls.examDate;
+          <div class="form-group">
+            <label for="examDate">{{ 'exam.form.dateLabel' | translate }}</label>
 
-          <input
-            type="time"
-            [(ngModel)]="exam.examTime"
-            name="examTime"
-            required
-            #examTime="ngModel"
-          />
+            <input id="examDate" type="date" formControlName="examDate" />
 
-          <small class="error-msg" *ngIf="examTime.invalid && examTime.touched">
-            Exam Time is required.
-          </small>
-        </div>
+            @if (dateControl.invalid && dateControl.touched) {
+              <small class="error-msg">{{ 'exam.form.dateRequired' | translate }}</small>
+            }
+          </div>
 
-        <!-- Duration -->
-        <div class="form-group">
-          <label>Duration (Minutes)</label>
+          <!-- Time -->
+          @let timeControl = examForm.controls.examTime;
+          <div class="form-group">
+            <label for="examTime">{{ 'exam.form.timeLabel' | translate }}</label>
 
-          <input
-            type="number"
-            [(ngModel)]="exam.duration"
-            name="duration"
-            required
-            min="1"
-            #duration="ngModel"
-          />
+            <input id="examTime" type="time" formControlName="examTime" />
 
-          <small class="error-msg" *ngIf="duration.invalid && duration.touched">
-            <span *ngIf="duration.errors?.['required']"> Duration is required. </span>
+            @if (timeControl.invalid && timeControl.touched) {
+              <small class="error-msg">{{ 'exam.form.timeRequired' | translate }}</small>
+            }
+          </div>
 
-            <span *ngIf="duration.errors?.['min']"> Duration must be greater than 0. </span>
-          </small>
-        </div>
+          <!-- Duration -->
+          @let durationControl = examForm.controls.duration;
+          <div class="form-group">
+            <label for="duration">{{ 'exam.form.durationLabel' | translate }}</label>
 
-        <!-- Committee -->
-        <div class="form-group">
-          <label>Committee</label>
+            <input id="duration" type="number" formControlName="duration" min="1" />
 
-          <input
-            type="text"
-            [(ngModel)]="exam.committeeName"
-            name="committeeName"
-            required
-            #committeeName="ngModel"
-            placeholder="Enter Committee"
-          />
+            @if (durationControl.invalid && durationControl.touched) {
+              <small class="error-msg">
+                @if (durationControl.errors?.['required']) {
+                  <span>{{ 'exam.form.durationRequired' | translate }}</span>
+                } @else if (durationControl.errors?.['min']) {
+                  <span>{{ 'exam.form.durationMin' | translate }}</span>
+                }
+              </small>
+            }
+          </div>
 
-          <small class="error-msg" *ngIf="committeeName.invalid && committeeName.touched">
-            Committee is required.
-          </small>
-        </div>
+          <!-- Committee -->
+          @let committeeControl = examForm.controls.committeeName;
+          <div class="form-group">
+            <label for="committeeName">{{ 'exam.form.committeeLabel' | translate }}</label>
 
-        <!-- Status -->
-        <div class="form-group">
-          <label>Status</label>
+            <input
+              id="committeeName"
+              type="text"
+              formControlName="committeeName"
+              [placeholder]="'exam.form.committeePlaceholder' | translate"
+            />
 
-          <select [(ngModel)]="exam.status" name="status" required #status="ngModel">
-            <option value="Scheduled">Scheduled</option>
-            <option value="Pending">Pending</option>
-          </select>
+            @if (committeeControl.invalid && committeeControl.touched) {
+              <small class="error-msg">{{ 'exam.form.committeeRequired' | translate }}</small>
+            }
+          </div>
 
-          <small class="error-msg" *ngIf="status.invalid && status.touched">
-            Status is required.
-          </small>
+          <!-- Status -->
+          @let statusControl = examForm.controls.status;
+          <div class="form-group">
+            <label for="status">{{ 'exam.form.statusLabel' | translate }}</label>
+
+            <select id="status" formControlName="status">
+              @for (status of statusOptions; track status.value) {
+                <option [value]="status.value">{{ status.labelKey | translate }}</option>
+              }
+            </select>
+
+            @if (statusControl.invalid && statusControl.touched) {
+              <small class="error-msg">{{ 'exam.form.statusRequired' | translate }}</small>
+            }
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="modal-footer">
-      <app-cancel-btn type="button" (click)="close()"> </app-cancel-btn>
-      <div class="footer-actions">
-        <button class="save-btn" type="submit">{{ isEditMode ? 'Update Exam' : 'Save Exam' }}</button>
+      <div class="modal-footer">
+        <app-cancel-btn [disabled]="isSubmitting()" (clicked)="close()" />
+        <div class="footer-actions">
+          <button class="save-btn" type="submit" [disabled]="isSubmitting()">
+            {{ (isEditMode() ? 'exam.form.updateButton' : 'exam.form.saveButton') | translate }}
+          </button>
+        </div>
       </div>
-    </div>
     </form>
   </div>
-  
 </div>

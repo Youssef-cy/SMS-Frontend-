@@ -1,96 +1,65 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { AuthService } from '../../core/service/auth-service';
-import { Router } from '@angular/router';
-// import { NotificationService } from '../../core/service/notification.service';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { TranslationService } from '../../shared/i18n/translation.service';
+import { SupportedLanguage } from '../../shared/i18n/translations';
+import { LoginService } from '../../core/service/login/login.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './login.html',
-  styleUrls: ['./login.css'],
+  styleUrl: './login.css',
 })
 export class Login {
-  private authService = inject(AuthService);
-  private router = inject(Router);
-  // private translationService = inject(TranslationService);
-  // private notificationService = inject(NotificationService);
+  private readonly loginService = inject(LoginService);
+  private readonly translationService = inject(TranslationService);
+  private readonly destroyRef = inject(DestroyRef);
 
-  loginForm = new FormGroup({
-    email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [Validators.required]),
+  readonly loginForm = new FormGroup({
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    password: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
   });
 
-  errorMessage: string | null = null;
-  isLoading = false;
+  readonly errorMessage = signal<string | null>(null);
+  readonly isLoading = signal(false);
+  readonly isEn = computed(() => this.translationService.currentLang() === 'en');
+  readonly isAr = computed(() => this.translationService.currentLang() === 'ar');
 
-  // get currentLang() {
-  //   return this.translationService.currentLang();
-  // }
-
-  submit() {
+  submit(): void {
     this.loginForm.markAllAsTouched();
-    if (this.loginForm.valid) {
-      this.isLoading = true;
-      this.errorMessage = null;
-      this.authService
-        .authenticate({
-          email: this.loginForm.value.email!,
-          password: this.loginForm.value.password!,
-        })
-        .subscribe({
-          next: (value) => {
-            this.isLoading = false;
-            console.log(value);
-            // this.notificationService.success(
-            //   this.translationService.translate('Your action has been completed successfully.'),
-            //   this.translationService.translate('Done!')
-            // );
-            localStorage.setItem('token', value.token);
-            localStorage.setItem('role', value.role);
-            this.router.navigate(['/']);
-          },
-          error: (err) => {
-            this.isLoading = false;
-            if (err.status !== 401 && err.status !== 403) {
-              console.error('Login error:', err);
-            } else {
-              console.warn('Login failed:', err.message);
-            }
-
-            let rawError = 'Something went wrong. Please try again.';
-            if (err.status === 401) {
-              rawError =
-                'The username or password you entered is incorrect. Please double-check your spelling and try again.';
-            } else if (err.status === 0) {
-              rawError = 'Something went wrong with your request please check your internet.';
-            } else if (err.status === 500) {
-              rawError = 'Unexpected error — please try again later';
-            } else if (err.error && typeof err.error === 'string') {
-              rawError = err.error;
-            } else if (err.error && err.error.message) {
-              rawError = err.error.message;
-            }
-
-            // this.errorMessage = this.translationService.translate(rawError);
-          },
-        });
-    } else {
-      this.loginForm.markAllAsTouched();
+    if (this.loginForm.invalid) {
+      return;
     }
+
+    this.isLoading.set(true);
+    this.errorMessage.set(null);
+
+    const { email, password } = this.loginForm.getRawValue();
+
+    this.loginService
+      .login({ email, password })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.isLoading.set(false);
+        },
+        error: (err: Error) => {
+          this.isLoading.set(false);
+          this.errorMessage.set(err.message);
+        },
+      });
   }
 
-  // isEn(): boolean {
-  //   return this.currentLang === 'en';
-  // }
-
-  // isAr(): boolean {
-  //   return this.currentLang === 'ar';
-  // }
-
-  // toggleLanguage(lang: 'en' | 'ar'): void {
-  //   this.translationService.setLanguage(lang);
-  // }
+  toggleLanguage(lang: SupportedLanguage): void {
+    this.translationService.setLanguage(lang);
+  }
 }

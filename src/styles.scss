@@ -1,1 +1,97 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Design Tokens (CSS Variables) */
+:root {
+  /* Brand & Accent Colors */
+  --color-primary: #620000;
+  --color-primary-dark: #7b101b;
+  --color-primary-accent: #8a0000;
+  --color-primary-accent-end: #a80000;
+  --color-secondary-dark: #0f2747;
+  --color-secondary-hover: #19385f;
+  --color-danger: #db5267;
+  --color-danger-hover: #c74359;
+  --color-error: #d92d20;
+  --color-error-alt: #dc3545;
+  --color-error-bg: #fee2e2;
+  --color-error-border: #fca5a5;
+  --color-error-text: #b91c1c;
+  --color-focus-blue: #2563eb;
+  --color-link: #559ee7;
+  --color-link-hover: #0080ff;
+
+  /* Surface & Background Colors */
+  --bg: #f8f9fa;
+  --color-bg-main: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fafafa;
+  --color-surface-hover: #f5f5f5;
+  --color-surface-stripe: #fcf8f8;
+  --color-top-banner: #e9e3e6;
+  --color-table-header: #e9e3e6;
+  --color-overlay: rgba(0, 0, 0, 0.45);
+  --color-btn-dark: #000000;
+  --color-btn-dark-hover: #2e2e2e;
+  --color-disabled: #cccccc;
+
+  /* Text Colors */
+  --color-text-main: #1f2937;
+  --color-text-dark: #000000;
+  --color-text-light: #ffffff;
+  --color-text-muted: #555555;
+  --color-text-icon: #263449;
+  --color-placeholder: #b4b4b4;
+
+  /* Border Colors */
+  --color-border-light: #ececec;
+  --color-border-banner: #e4e4e4;
+  --color-border-input: #dddddd;
+  --color-border-input-alt: #cccccc;
+  --color-divider: rgba(0, 0, 0, 0.1);
+  --color-separator: rgba(0, 0, 0, 0.2);
+  --color-lang-hover: #b7b7b7;
+
+  /* Status Badge Colors */
+  --color-status-active-bg: #90ee90;
+  --color-status-active-text: #14532d;
+  --color-status-pending-bg: #d9d9d9;
+  --color-status-pending-text: #555555;
+  --color-status-leave-bg: #fef3c7;
+  --color-status-leave-text: #92400e;
+
+  /* Typography */
+  --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Shadows */
+  --shadow-badge: 0 2px 5px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 15px 40px rgba(0, 0, 0, 0.18);
+  --shadow-circle-mid: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-circle-small: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-save-btn: 0 4px 10px rgba(138, 0, 0, 0.2);
+  --shadow-save-btn-hover: 0 6px 15px rgba(138, 0, 0, 0.3);
+  --shadow-focus-primary: 0 0 0 3px rgba(98, 0, 0, 0.08);
+  --shadow-focus-blue: 0 0 0 3px rgba(37, 99, 235, 0.34);
+  --shadow-focus-error: 0 0 0 3px rgba(220, 53, 69, 0.15);
+  --shadow-inset-sm: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+
+  /* Z-Index Scale */
+  --z-base: 1;
+  --z-elevated: 2;
+  --z-front: 3;
+  --z-modal: 999;
+  --z-fullscreen: 9999;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+}

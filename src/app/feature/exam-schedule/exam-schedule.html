@@ -1,96 +1,169 @@
 <div class="exam-page">
+  <div class="top-banner">
+    <header>
+      <h1 class="page-title">{{ 'exam.title' | translate }}</h1>
 
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn-icon"
+          [routerLink]="['/notification']"
+          [attr.aria-label]="'common.notifications' | translate"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="tabler-icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+            <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+          </svg>
+        </button>
 
-    <div class="top-banner">
-        <header>
-            <h1 class="page-title">Exam Schedule</h1>
-
-            <div class="header-actions">
-                <button class="btn-icon" [routerLink]="['/notification']" aria-label="Notifications">
-                    <i class="hgi hgi-stroke hgi-rounded hgi-notification-02"></i>
-                </button>
-                <button class="create-btn" (click)="openDialog()">
-                    Create Exam
-                </button>
-            </div>
-        </header>
-    </div>
+        <button type="button" class="create-btn" (click)="openDialog()">
+          {{ 'exam.createButton' | translate }}
+        </button>
+      </div>
+    </header>
+  </div>
 
   <div class="exam-content">
+    @if (errorMessage(); as error) {
+      <div class="error-banner" role="alert">{{ error }}</div>
+    }
 
-  @for (group of groupedExams; track group[0]) {
+    @if (isLoading()) {
+      <div class="state-message">{{ 'common.loading' | translate }}</div>
+    } @else if (groupedExams().length === 0) {
+      <div class="state-message">{{ 'exam.emptyState' | translate }}</div>
+    } @else {
+      @for (group of groupedExams(); track group.gradeName) {
+        <div class="exam-card">
+          <div class="card-title">
+            {{ group.gradeName }}
+          </div>
 
-    <div class="exam-card">
+          <table class="exam-table">
+            <thead>
+              <tr>
+                <th>{{ 'exam.table.subject' | translate }}</th>
+                <th>{{ 'exam.table.date' | translate }}</th>
+                <th>{{ 'exam.table.time' | translate }}</th>
+                <th>{{ 'exam.table.location' | translate }}</th>
+                <th>{{ 'exam.table.examType' | translate }}</th>
+                <th>{{ 'exam.table.status' | translate }}</th>
+                <th class="actions-header">{{ 'exam.table.actions' | translate }}</th>
+              </tr>
+            </thead>
 
-      <div class="card-title">
-        {{ group[0] }}
-      </div>
+            <tbody>
+              @for (exam of group.exams; track exam.id) {
+                <tr>
+                  <td>{{ exam.courseName }}</td>
+                  <td>{{ exam.examDate }}</td>
+                  <td>{{ exam.examTime | slice: 0 : 5 }}</td>
+                  <td>{{ exam.committeeName }}</td>
+                  <td>{{ exam.examType }}</td>
 
-      <table class="exam-table">
+                  <td>
+                    <span
+                      class="badge"
+                      [class.published]="exam.status === 'Scheduled'"
+                      [class.pending]="exam.status === 'Pending'"
+                      [class.draft]="exam.status === 'Draft'"
+                    >
+                      {{ exam.status }}
+                    </span>
+                  </td>
 
-        <thead>
-          <tr>
-            <th>Subject</th>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Location</th>
-            <th>ExamType</th>
-            <th>Status</th>
-            <th style="text-align: center;">Actions</th>
-          </tr>
-        </thead>
+                  <td class="actions-cell">
+                    <div class="action-buttons">
+                      <button type="button" class="edit-btn" (click)="openEditDialog(exam)">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="tabler-icon"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                          <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                          <path d="M16 5l3 3" />
+                        </svg>
+                        <span>{{ 'common.edit' | translate }}</span>
+                      </button>
 
-        <tbody>
+                      <button type="button" class="delete-btn" (click)="deleteExam(exam.id)">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="tabler-icon"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 7l16 0" />
+                          <path d="M10 11l0 6" />
+                          <path d="M14 11l0 6" />
+                          <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                          <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                        </svg>
+                        <span>{{ 'common.delete' | translate }}</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
 
-          @for (exam of group[1]; track exam.id) {
+      @if (totalPages() > 1) {
+        <nav class="pagination" aria-label="Exam pagination">
+          <button
+            type="button"
+            class="pagination-btn"
+            [disabled]="!hasPreviousPage()"
+            (click)="previousPage()"
+          >
+            {{ 'common.previous' | translate }}
+          </button>
 
-            <tr>
+          <span class="pagination-info">
+            {{ 'common.page' | translate }} {{ currentPageDisplay() }}
+            {{ 'common.of' | translate }} {{ totalPages() }}
+          </span>
 
-              <td>{{ exam.courseName }}</td>
-
-              <td>{{ exam.examDate }}</td>
-
-              <td>{{ exam.examTime.substring(0,5) }}</td>
-
-              <td>{{ exam.committeeName }}</td>
-              <td>{{ exam.examType }}</td>
-
-              <td>
-                <span
-                  class="badge"
-                  [class.published]="exam.status === 'Scheduled'"
-                  [class.pending]="exam.status === 'Pending'"
-                  [class.draft]="exam.status === 'Draft'">
-
-                  {{ exam.status }}
-
-                </span>
-              </td>
-
-              <td class="actions-cell">
-                <div class="action-buttons">
-                  <button class="edit-btn" (click)="openEditDialog(exam)">
-                    <i class="hgi hgi-stroke hgi-edit-02"></i>
-                    <span>Edit</span>
-                  </button>
-                  <button class="delete-btn" (click)="deleteExam(exam.id)">
-                    <i class="hgi hgi-stroke hgi-delete-02"></i>
-                    <span>Delete</span>
-                  </button>
-                </div>
-              </td>
-
-            </tr>
-
-          }
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-  }
-
-</div>
+          <button
+            type="button"
+            class="pagination-btn"
+            [disabled]="!hasNextPage()"
+            (click)="nextPage()"
+          >
+            {{ 'common.next' | translate }}
+          </button>
+        </nav>
+      }
+    }
+  </div>
 </div>

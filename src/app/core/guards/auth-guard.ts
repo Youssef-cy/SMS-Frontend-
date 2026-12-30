@@ -1,6 +1,6 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
-import { AuthService } from './auth-service';
+import { AuthService } from '../service/auth-service';
 
 export const authGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
@@ -10,6 +10,6 @@ export const authGuard: CanActivateFn = () => {
     return true;
   }
 
-  router.navigate(['/login']);
+  void router.navigate(['/login']);
   return false;
 };
