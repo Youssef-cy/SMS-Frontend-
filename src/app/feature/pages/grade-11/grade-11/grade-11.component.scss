@@ -1,0 +1,78 @@
+.grade-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.grade-title {
+  background: #ece6e8;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #333;
+  border-left: 5px solid #8b1e2d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+thead {
+  th {
+    text-align: left;
+    padding: 12px 20px;
+    color: #7a7a7a;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+  }
+}
+
+tbody {
+  td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1eef0;
+    color: #444;
+
+    a {
+      color: #8b1e2d;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  tr {
+    &:last-child td {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: #faf7f8;
+    }
+  }
+}
+
+.state {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+}

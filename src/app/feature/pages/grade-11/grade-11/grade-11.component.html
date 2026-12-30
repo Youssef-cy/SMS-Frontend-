@@ -1,0 +1,35 @@
+<app-header></app-header>
+<app-search-bar (search)="onSearch($event)"></app-search-bar>
+
+<div class="grade-card">
+  <div class="grade-title">Grade 11</div>
+
+  <div *ngIf="loading" class="state">Loading materials...</div>
+  <div *ngIf="error" class="state error">{{ error }}</div>
+
+  <table *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>File Link</th>
+        <th>Teacher</th>
+        <th>Course</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of filtered">
+        <td>
+          <a [href]="row.fileLink" target="_blank" rel="noopener">
+            {{ row.fileLink }}
+          </a>
+        </td>
+        <td>{{ row.teacher }}</td>
+        <td>{{ row.course }}</td>
+        <td>{{ row.type }}</td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="4" class="empty">No materials found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
