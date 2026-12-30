@@ -1,0 +1,139 @@
+<div class="dashboard">
+
+  <main class="main-content">
+
+    <section class="header">
+
+      <div>
+        <h3>Top Students</h3>
+        <p>Student Ranking</p>
+      </div>
+
+      <select
+        #grade
+        [value]="selectedGrade"
+        (change)="changeGrade(grade.value)">
+
+        <option value="All">All Grades</option>
+
+        @for (grade of grades; track grade) {
+          <option [value]="grade">{{ grade }}</option>
+        }
+
+      </select>
+
+    </section>
+
+    <section class="ranking-section">
+
+      <h3 class="section-title">Ranking</h3>
+
+      <div class="ranking-container">
+
+        @for (student of topStudents; track student.studentId; let i = $index) {
+
+          <div
+            class="ranking-card"
+            [class.first]="i === 0"
+            [class.second]="i === 1"
+            [class.third]="i === 2">
+
+            <span class="rank-number">
+              {{ i + 1 }}
+            </span>
+
+            <h3>{{ student.firstName }}</h3>
+
+            <p>{{ student.gradeName }}</p>
+
+          </div>
+
+        } @empty {
+
+          <p class="empty-message">
+            No students found.
+          </p>
+
+        }
+
+      </div>
+
+    </section>
+
+    <section class="students-list">
+
+      @for (student of displayedStudents; track student.studentId; let i = $index) {
+
+        <div class="student-row">
+
+          <span class="student-number">
+            {{ startItem + i }}
+          </span>
+
+          <div class="student-info">
+
+            <h4>{{ student.firstName }}</h4>
+
+            <p>{{ student.gradeName }}</p>
+
+          </div>
+
+          <div class="student-space"></div>
+
+          <button (click)="viewStudent(student)">
+            View
+          </button>
+
+        </div>
+
+      } @empty {
+
+        <p class="empty-message">
+          No students found.
+        </p>
+
+      }
+
+      <div class="pagination">
+
+        <span class="pagination-info">
+          {{ filteredStudents.length === 0 ? 0 : startItem }}
+          -
+          {{ endItem }}
+          of
+          {{ filteredStudents.length }}
+        </span>
+
+        <div class="pagination-buttons">
+
+          <button
+            (click)="previousPage()"
+            [disabled]="currentPage === 1 || filteredStudents.length === 0">
+
+            Previous
+
+          </button>
+
+          <span>
+            {{ filteredStudents.length === 0 ? 0 : currentPage }}
+            /
+            {{ totalPages }}
+          </span>
+
+          <button
+            (click)="nextPage()"
+            [disabled]="currentPage >= totalPages || filteredStudents.length === 0">
+
+            Next
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
